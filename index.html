@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MediCare – Hospital Appointment System (Demo)</title>
+  <meta name="description" content="MediCare demo hospital website: explore doctors, services and book a demo appointment.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏥%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="demo-bar">Demo website for learning purposes · Doctors, testimonials and statistics are fictional · Not a real hospital</div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo"><span class="logo-mark">✚</span> Medi<span>Care</span></a>
+      <nav id="navLinks" class="nav-links" aria-label="Main">
+        <a href="#home" data-sec="home">Home</a><a href="#about" data-sec="about">About Us</a><a href="#doctors" data-sec="doctors">Our Doctors</a>
+        <a href="#services" data-sec="services">Services</a><a href="#contact" data-sec="contact">Contact</a>
+        <a href="#appointment" class="btn btn-primary nav-cta">Book Appointment</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeBtn" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+        <button id="menuBtn" class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <span class="pill">Trusted care, simple scheduling</span>
+          <h1>Your Health, Our Priority.</h1>
+          <p>MediCare brings quality healthcare closer to you. Explore our specialist doctors, check availability and schedule a visit in a few clicks.</p>
+          <div class="btn-row"><a href="#appointment" class="btn btn-primary">Book an Appointment</a><a href="#doctors" class="btn btn-outline">Explore Our Doctors</a></div>
+          <div class="stats">
+            <div class="stat"><b>10+</b><span>Experienced Doctors</span></div>
+            <div class="stat"><b>8</b><span>Medical Departments</span></div>
+            <div class="stat"><b>98%</b><span>Patient Satisfaction</span></div>
+          </div>
+          <p class="tiny">Statistics are sample demonstration content, not verified figures.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 400 360"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+            <circle cx="200" cy="180" r="160" fill="url(#hg)" opacity=".16"/><circle cx="200" cy="180" r="115" fill="url(#hg)" opacity=".28"/>
+            <rect x="140" y="120" width="120" height="120" rx="26" fill="url(#hg)"/><rect x="186" y="140" width="28" height="80" rx="6" fill="#fff"/><rect x="160" y="166" width="80" height="28" rx="6" fill="#fff"/>
+            <text x="70" y="90" font-size="46">🩺</text><text x="300" y="110" font-size="46">💊</text><text x="60" y="300" font-size="46">🫀</text><text x="305" y="295" font-size="46">🧬</text></svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="container section">
+      <div class="two-col">
+        <div class="about-img" aria-hidden="true"><div class="about-card">🏥<small>MediCare Hospital<br>(demo illustration)</small></div></div>
+        <div>
+          <h2>About MediCare</h2>
+          <p class="lead">MediCare is a fictional multi-speciality hospital created for this demo. It shows how a modern hospital could present its doctors and let patients plan visits online.</p>
+          <div class="mv"><div class="card"><h3>🎯 Our Mission</h3><p>To deliver compassionate, accessible and affordable healthcare to every patient.</p></div>
+            <div class="card"><h3>🔭 Our Vision</h3><p>To be a trusted community hospital known for clinical excellence and kindness.</p></div></div>
+          <h3 class="why-h">Why choose MediCare?</h3>
+          <ul class="ticks">
+            <li><b>Experienced medical professionals</b> across 8 departments</li>
+            <li><b>Patient-focused services</b> with clear, simple scheduling</li>
+            <li><b>Modern medical facilities</b> and diagnostic support</li>
+            <li><b>Easy appointment scheduling</b> – pick a doctor, date and slot</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section alt">
+      <div class="container"><h2>Medical Services</h2><p class="muted sub">Choose a department to see its doctors.</p>
+        <div id="serviceGrid" class="grid grid-4"></div></div>
+    </section>
+
+    <section id="doctors" class="container section">
+      <h2>Our Doctors</h2><p class="muted sub">Fictional demonstration profiles – not real hospital staff.</p>
+      <div class="filters">
+        <input id="docSearch" type="search" placeholder="🔍 Search doctors by name" aria-label="Search doctors by name">
+        <select id="docDept" aria-label="Filter by specialization"></select>
+        <select id="docSort" aria-label="Sort doctors"><option value="default">Sort: Featured</option><option value="fee-asc">Fee: Low to High</option><option value="fee-desc">Fee: High to Low</option></select>
+        <button id="docReset" class="btn btn-outline">View All Doctors</button>
+      </div>
+      <p id="docCount" class="muted small" aria-live="polite"></p>
+      <div id="doctorGrid" class="grid grid-4"></div>
+    </section>
+
+    <section id="appointment" class="section alt">
+      <div class="container">
+        <h2>Book an Appointment</h2>
+        <p class="notice">⚠️ <b>Demo booking only.</b> Appointments made here are stored in your browser and are <b>not</b> confirmed by any real hospital.</p>
+        <div class="booking-layout">
+          <form id="bookingForm" class="card form" novalidate>
+            <h3>Patient Information</h3>
+            <div class="fields">
+              <label>Full Name *<input name="name" autocomplete="name"><small class="err"></small></label>
+              <label>Email Address *<input name="email" type="email" autocomplete="email"><small class="err"></small></label>
+              <label>Phone Number *<input name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" autocomplete="tel"><small class="err"></small></label>
+              <label>Age *<input name="age" type="number" min="1" max="120" inputmode="numeric"><small class="err"></small></label>
+              <label>Gender *<select name="gender"><option value="">Select gender</option><option>Female</option><option>Male</option><option>Other</option></select><small class="err"></small></label>
+            </div>
+            <h3>Appointment Information</h3>
+            <div class="fields">
+              <label>Department *<select name="department" id="fDept"></select><small class="err"></small></label>
+              <label>Doctor *<select name="doctor" id="fDoctor"></select><small class="err"></small></label>
+              <label>Appointment Date *<input name="date" id="fDate" type="date"><small class="err"></small><small class="hint" id="dateHint">Bookable within the next 30 days</small></label>
+            </div>
+            <div class="slots-wrap">
+              <p class="label">Available Time Slot *</p>
+              <div id="slotGrid" class="slots" role="radiogroup" aria-label="Time slots"></div>
+              <small class="err" id="slotErr"></small>
+              <div class="legend"><span><i class="dot free"></i>Available</span><span><i class="dot taken"></i>Booked / unavailable</span><span><i class="dot sel"></i>Selected</span></div>
+            </div>
+            <label class="wide">Reason for Visit *<textarea name="reason" rows="3" maxlength="300" placeholder="Briefly describe your symptoms or purpose of visit"></textarea><small class="err"></small></label>
+            <div class="btn-row"><button id="bookBtn" class="btn btn-primary" type="submit">Book Appointment</button><button id="formReset" class="btn btn-outline" type="button">Reset Form</button></div>
+          </form>
+          <aside class="card doc-info" id="docInfo" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="my-appointments" class="container section">
+      <div class="head-row"><h2>My Appointments</h2><span class="muted small">Saved in this browser · demo bookings</span></div>
+      <div id="apptList" class="appt-list"></div>
+    </section>
+
+    <section class="section alt" id="why">
+      <div class="container"><h2>Why Choose Us</h2>
+        <div class="grid grid-4">
+          <div class="card why"><span>👩‍⚕️</span><h3>Experienced Professionals</h3><p>Specialists across every major department.</p></div>
+          <div class="card why"><span>💙</span><h3>Patient-Focused Care</h3><p>Every visit centred on your comfort and needs.</p></div>
+          <div class="card why"><span>🏥</span><h3>Modern Facilities</h3><p>Well-equipped clinics and diagnostic support.</p></div>
+          <div class="card why"><span>📅</span><h3>Easy Scheduling</h3><p>Choose a doctor, date and slot in minutes.</p></div>
+        </div></div>
+    </section>
+
+    <section id="testimonials" class="container section">
+      <h2>What Patients Say</h2><p class="muted sub">Sample testimonials from fictional patients (demo content).</p>
+      <div class="grid grid-3">
+        <figure class="card quote"><div class="stars">★★★★★</div><blockquote>“Booking was quick and the slots were easy to understand. The visit felt well organised.”</blockquote><figcaption>— Lakshmi R. <small>(fictional)</small></figcaption></figure>
+        <figure class="card quote"><div class="stars">★★★★★</div><blockquote>“I could compare doctors and fees before choosing. Very helpful for planning my father's check-up.”</blockquote><figcaption>— Mohan S. <small>(fictional)</small></figcaption></figure>
+        <figure class="card quote"><div class="stars">★★★★☆</div><blockquote>“Friendly staff and a clear process. Rescheduling by cancelling and rebooking was simple.”</blockquote><figcaption>— Divya K. <small>(fictional)</small></figcaption></figure>
+      </div>
+    </section>
+
+    <section id="contact" class="section alt">
+      <div class="container two-col">
+        <div><h2>Contact Us</h2><p class="muted sub">Sample contact details (fictional).</p>
+          <ul class="contact-list"><li>📍 12 Wellness Avenue, Sample City – 600001</li><li>📞 +91 90000 00000</li><li>✉️ care@medicare-demo.example</li><li>🕘 Mon–Sat, 9:00 AM – 6:00 PM</li></ul>
+          <p class="tiny">For a medical emergency, contact your local emergency services immediately – do not use this website.</p></div>
+        <form id="contactForm" class="card form" novalidate>
+          <label>Your Name *<input name="cname"><small class="err"></small></label>
+          <label>Email *<input name="cemail" type="email"><small class="err"></small></label>
+          <label>Message *<textarea name="cmsg" rows="4"></textarea><small class="err"></small></label>
+          <button class="btn btn-primary" type="submit">Send Message</button>
+          <p id="contactOk" class="ok-msg" hidden>✓ Thank you! Your message was recorded in this demo (nothing is actually sent).</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container foot-grid">
+    <div><a href="#home" class="logo"><span class="logo-mark">✚</span> Medi<span>Care</span></a><p class="small">Demo hospital website built with HTML, CSS and vanilla JavaScript.</p>
+      <div class="social"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="X">𝕏</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="LinkedIn">in</a></div></div>
+    <div><h4>Quick Links</h4><a href="#home">Home</a><a href="#about">About Us</a><a href="#doctors">Our Doctors</a><a href="#appointment">Book Appointment</a><a href="#contact">Contact</a></div>
+    <div><h4>Services</h4><div id="footServices"></div></div>
+    <div><h4>Contact</h4><p class="small">12 Wellness Avenue, Sample City<br>+91 90000 00000<br>care@medicare-demo.example</p></div>
+  </div><p class="copy">© 2026 MediCare (demo). Fictional content – not a real hospital.</p></footer>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <button id="modalClose" class="icon-btn modal-x" aria-label="Close">✕</button>
+      <div id="receiptView" class="receipt" hidden>
+        <div class="tick">✓</div><h2 id="mTitle">Demo Booking Created</h2>
+        <p class="warn">This is a <b>demo booking confirmation</b> – not a real hospital appointment.</p>
+        <dl class="rec"><div><dt>Appointment ID</dt><dd id="rId"></dd></div><div><dt>Patient</dt><dd id="rPatient"></dd></div><div><dt>Doctor</dt><dd id="rDoctor"></dd></div>
+          <div><dt>Department</dt><dd id="rDept"></dd></div><div><dt>Date</dt><dd id="rDate"></dd></div><div><dt>Time</dt><dd id="rTime"></dd></div><div><dt>Consultation Fee</dt><dd id="rFee"></dd></div></dl>
+        <div class="btn-row center no-print"><button id="printBtn" class="btn btn-outline">🖨 Print Appointment</button><button id="rClose" class="btn btn-primary">Close</button></div>
+      </div>
+      <div id="confirmView" hidden><h2 id="cTitle">Cancel appointment?</h2><p id="cText" class="muted"></p>
+        <div class="btn-row end"><button id="cNo" class="btn btn-outline">Keep Appointment</button><button id="cYes" class="btn btn-danger">Yes, Cancel</button></div></div>
+    </div>
+  </div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <button id="toTop" class="to-top" aria-label="Back to top" hidden>↑</button>
+</body>
+</html>
